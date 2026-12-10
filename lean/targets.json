@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151831-8D63-oeis-a128057-three-term-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "OEIS A128057 has ordinary generating function $(1+X)/\\sqrt{1+4X^2}$. To specify the branch, show that there is a unique $S\\in\\mathbb{Q}[[X]]$ with $[X^0]S=1$ and $S^2=1+4X^2$. For any such $S$, show that $[X^0]S^{-1}=1$ and $SS^{-1}=S^{-1}S=1$. Set $a(n)=[X^n]((1+X)S^{-1})$. Prove Mathar’s three-term recurrence for every natural number $n\\ge 2$.\n\n$$n(5n-9)a(n)+4a(n-1)+4(5n-4)(n-2)a(n-2)=0.$$",
+          "title": "Mathar’s three-term recurrence conjecture for OEIS A128057",
+          "value": "The three-term recurrence determines the coefficients of the given generating function from the first two values. Its leading polynomial coefficient is nonzero at every allowed index."
+        },
+        "zh": {
+          "statement": "OEIS 数列 A128057 的普通生成函数为 $(1+X)/\\sqrt{1+4X^2}$。为确定平方根的分支，证明存在唯一的 $S\\in\\mathbb{Q}[[X]]$ 满足 $[X^0]S=1$ 和 $S^2=1+4X^2$。对任意满足这两个条件的 $S$，证明 $[X^0]S^{-1}=1$ 且 $SS^{-1}=S^{-1}S=1$。令 $a(n)=[X^n]((1+X)S^{-1})$。证明对每个自然数 $n\\ge 2$，Mathar 的三项递推式成立。\n\n$$n(5n-9)a(n)+4a(n-1)+4(5n-4)(n-2)a(n-2)=0.$$",
+          "title": "Mathar 关于 OEIS 数列 A128057 的三项递推猜想",
+          "value": "三项递推由前两个值确定给定生成函数的各项系数。递推式中当前项的多项式系数在每个允许的索引处都非零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "Second %F record in OEIS A128057 revision 11, marked “Conjecture” and credited to R. J. Mathar on 2 December 2014. The generating function is in %N and the zero offset is in %O.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry is credited for the OEIS entry in %A (13 February 2007). R. J. Mathar proposed the three-term recurrence on 2 December 2014. Trureturing’s fixed theorem MatharA128057ThreeTermRecurrence.result proves the recurrence for the normalized generating function at every index with both lags defined.",
+        "revision": "736cf0edbb8ec55028c4cab5b89e4b6033bc785b",
+        "sha256": "5bee1e98aa3a677affc9061f42639b09a46ef39bc98397d7a464fe3f90a585ba"
+      },
+      "state": "preparing",
+      "target_digest": "1da13bd881cfe077d891b437a7f5f514cc42f4db24563795475c2f92438cd77f"
+    }
+  }
 }
