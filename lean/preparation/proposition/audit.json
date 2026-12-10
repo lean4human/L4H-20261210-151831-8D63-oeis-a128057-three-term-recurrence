@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree-zero coefficient selects the constant-one branch. The opposite square-root branch has constant coefficient minus one.",
+      "clause": "normalized-root",
+      "conclusion": "Both existence and uniqueness of the constant-one square root of 1 + 4 X squared are proof obligations.",
+      "definitions": "PowerSeries ℚ is Q[[X]], X is its indeterminate, and constantCoeff S is the coefficient of X to the zeroth power.",
+      "dependencies": "The branch is expressed using Mathlib formal power series over the rationals and their coefficient, ring, and power operations.",
+      "hypotheses": "The normalization and square equation are conjoined inside the existence-and-uniqueness assertion, with no external hypotheses.",
+      "nonvacuity": "Existence is asserted directly in the first conjunct and guarantees a witness for the universally quantified inverse and recurrence obligations.",
+      "quantifiers": "The first conjunct asserts that exactly one rational formal power series meets the two branch conditions.",
+      "scope_and_credit": "This is the exact branch convention for the ordinary generating function in OEIS %N, made explicit as a normalization obligation in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the normalized constant is one, which is invertible in the coefficient field. A zero constant term is excluded.",
+      "clause": "normalized-two-sided-inverse",
+      "conclusion": "The inverse has constant coefficient one and is a multiplicative inverse in both orders in the formal series ring.",
+      "definitions": "The superscript in S⁻¹ denotes the formal series inverse. The chained equality in the README is expressed by two product equalities to one.",
+      "dependencies": "The inverse and identities use the formal power series operations over ℚ. The normalized constant coefficient supplies the unit condition.",
+      "hypotheses": "The constant coefficient must equal one and the square must equal 1 + 4 X squared. Invertibility is not an additional premise.",
+      "nonvacuity": "The first conjunct guarantees a normalized root, so the universal implication actually applies to a series that defines the quotient.",
+      "quantifiers": "The second conjunct ranges over every rational formal series S that satisfies both conditions on the normalized square root.",
+      "scope_and_credit": "The inverse identities certify the denominator interpretation of OEIS %N for the specified branch and are part of the full Trureturing result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The function is defined at index zero and index one, consistent with the OEIS offset and the first two displayed coefficients.",
+      "clause": "defining-coefficients",
+      "conclusion": "These local definitions fix every occurrence of a in the recurrence to the coefficients of the particular OEIS generating function.",
+      "definitions": "A is the product of 1 + X with the formal inverse of S. Brackets [X^n] mean coefficient extraction at degree n.",
+      "dependencies": "Only the product, inverse and coefficient extraction operations on rational formal power series are used to build A and a.",
+      "hypotheses": "The two normalization premises on S are inherited from the preceding universal binder. No separate hypothesis is imposed on a.",
+      "nonvacuity": "The existence of the normalized root and the definition of its inverse give an actual coefficient function on all of ℕ.",
+      "quantifiers": "The local function a assigns a rational coefficient to every natural index of A and is defined for each normalized root S.",
+      "scope_and_credit": "The definition is the formal interpretation of the ordinary generating function in %N. It does not replace the series with a sequence given by an assumed recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The allowed endpoint n = 2 uses indices 2, 1 and 0. The guard excludes 0 and 1, where at least one lag would be negative.",
+      "clause": "legal-index-range",
+      "conclusion": "The theorem proves the equality on the entire range where the displayed three terms have indices in the offset-zero sequence.",
+      "definitions": "OEIS %O gives offset zero. In the statement the lags are the natural indices one and two less than n.",
+      "dependencies": "The guard makes Lean natural subtraction agree with ordinary subtraction in the coefficient indices, independently of scalar arithmetic.",
+      "hypotheses": "The inequality 2 ≤ n is the guard ensuring both lagged mathematical indices are nonnegative. The conjecture line itself prints no onset.",
+      "nonvacuity": "The natural index 2 satisfies the guard, and every larger natural index does as well, so the universal assertion has infinitely many cases.",
+      "quantifiers": "The recurrence ranges over every natural index n with 2 ≤ n, without an upper limit or a restriction to a parity class.",
+      "scope_and_credit": "The n ≥ 2 range is justified by the offset in OEIS %O and the lags in the second %F, and is identified explicitly as an interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the last term vanishes because of its scalar factor n minus two, and its coefficient index is still defined as zero.",
+      "clause": "rational-scalar-arithmetic",
+      "conclusion": "The weighted sum is an equality of rational numbers. The scalar occurrence of n minus two multiplies the last coefficient.",
+      "definitions": "The rationally typed factors are n times 5n minus 9 in parentheses and 4 times the factors 5n minus 4 and n minus 2. The middle scalar is 4.",
+      "dependencies": "The cast of n into ℚ and the type ℕ → ℚ of a place the recurrence products in the coefficient field and the lag arguments in ℕ.",
+      "hypotheses": "The scalar expression is taken in ℚ, while the only index restriction is 2 ≤ n and the arguments of a remain natural.",
+      "nonvacuity": "The polynomial n(5n−9) is positive at every allowed n, including n = 2, so the relation meaningfully constrains the current coefficient.",
+      "quantifiers": "At each allowed natural index, the scalar factors multiply rational values of the coefficient function a.",
+      "scope_and_credit": "The rational interpretation preserves every factor and subtraction in Mathar’s OEIS %F formula and matches the fixed full theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first index n = 2 the last scalar is zero. The recurrence still asserts the equality involving a(2) and a(1), and retains all allowed indices.",
+      "clause": "three-term-recurrence",
+      "conclusion": "The coefficients of the three terms are respectively n(5n−9), 4 and 4(5n−4)(n−2), and their sum with the indicated signs equals zero.",
+      "definitions": "The three occurrences of a correspond to degrees n, n−1 and n−2 in the same formal generating series, with the displayed scalar factors.",
+      "dependencies": "The equality relies only on the coefficient function defined from the normalized root and rational arithmetic in the formalized statement.",
+      "hypotheses": "The recurrence uses the specified generating function and the legal-lag range. It assumes no other recurrence and no condition on a beyond its definition.",
+      "nonvacuity": "The normalized generating function exists and the set of legal indices starts at two. The entire equality is asserted for that specific series.",
+      "quantifiers": "For each normalized branch and every natural index n with 2 ≤ n, the assertion is the indicated positive-direction equality to zero.",
+      "scope_and_credit": "This is the second %F in revision 11, attributed to R. J. Mathar on 2 December 2014. The fixed Trureturing theorem proves the full positive target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "57ddad2c082c56a5c3dd140ecb775e177a91c07a521552031fc20950cf0c42c8",
+  "repository": "lean4human/L4H-20261210-151831-8D63-oeis-a128057-three-term-recurrence",
+  "reviewer_operation": "site-review-qBCKiq-lseljv2tx-CRcN5_8LGl9zgcFvL4gE_-UtwM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the second %F of OEIS A128057 revision 11 against %N and %O and the frozen README against the Lean target. The root and inverse obligations make the generating function explicit without adding premises. The coefficient definition and legal lower bound preserve all three terms on the offset-zero sequence. The first %F is a stated coefficient formula, the third %F is a distinct stated four-term recurrence, and %C and %Y are cross-references. The second %F is the one independent conjecture and the fixed Trureturing result covers all frozen clauses in the positive direction.",
+  "source_digest": "5bee1e98aa3a677affc9061f42639b09a46ef39bc98397d7a464fe3f90a585ba",
+  "target_id": "proposition"
+}

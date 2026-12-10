@@ -24,6 +24,30 @@
           "value": "三项递推由前两个值确定给定生成函数的各项系数。递推式中当前项的多项式系数在每个允许的索引处都非零。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 2 the indices are 2, 1 and 0, and the third scalar is zero. The guard excludes the indices 0 and 1 from the recurrence.",
+        "correspondence": {
+          "conclusion": "The target asserts unique existence of the normalized root, the normalized two-sided inverse, and the exact three-term relation for every legal index.",
+          "correspondence": "The frozen README and Lean target agree on the branch, inverse, coefficient extraction, index guard, and three rational scalar factors. The last two coefficient arguments are natural lags.",
+          "definitions": "A128057 is the coefficient sequence of (1 + X) times the inverse of the unique constant-one formal square root of 1 + 4 X squared over ℚ.",
+          "hypotheses": "The root has the two defining branch conditions. The natural index bound of two is the interpretation in which both stated lags are legal for this offset-zero sequence.",
+          "reviewer": "site-review-qBCKiq-lseljv2tx-CRcN5_8LGl9zgcFvL4gE_-UtwM",
+          "scope": "One independent conjecture occurs in revision 11. The explicit coefficient formula, four-term recurrence and sequence cross-references are separately stated material.",
+          "source_statement": "The second %F record in OEIS A128057 revision 11 gives Mathar’s three-term equality. The %N and %O records give the ordinary generating function and the offset."
+        },
+        "dependencies": "The target imports Mathlib and uses rational formal power series, coefficient extraction, and arithmetic. The solution cites a separate fixed Trureturing theorem.",
+        "domains": "The series are in ℚ[[X]], the coefficient indices are in ℕ starting at zero, and the scalar values and recurrence equality are in ℚ.",
+        "evidence": {
+          "audit_sha256": "4d710d6f9ed069149d8273e2d7f4abb4297909dcc8d55e52a514dbc272fe79fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "57ddad2c082c56a5c3dd140ecb775e177a91c07a521552031fc20950cf0c42c8"
+        },
+        "nonvacuity": "The first conjunct supplies a normalized root, so the inverse and coefficient obligations apply to an actual series. The index guard has infinitely many cases.",
+        "preparer": "site-publication-736cf0edbb8ec55028c4cab5b89e4b6033bc785b",
+        "reviewer": "site-review-qBCKiq-lseljv2tx-CRcN5_8LGl9zgcFvL4gE_-UtwM",
+        "source_sha256": "5bee1e98aa3a677affc9061f42639b09a46ef39bc98397d7a464fe3f90a585ba",
+        "target_digest": "1da13bd881cfe077d891b437a7f5f514cc42f4db24563795475c2f92438cd77f"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "736cf0edbb8ec55028c4cab5b89e4b6033bc785b",
         "sha256": "5bee1e98aa3a677affc9061f42639b09a46ef39bc98397d7a464fe3f90a585ba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1da13bd881cfe077d891b437a7f5f514cc42f4db24563795475c2f92438cd77f"
     }
   }

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "To specify the branch, show that there is a unique $S\\in\\mathbb{Q}[[X]]$ with $[X^0]S=1$ and $S^2=1+4X^2$.",
+      "id": "normalized-root",
+      "lean_fragment": "(∃! S : PowerSeries ℚ, constantCoeff S = 1 ∧ S ^ 2 = 1 + 4 * X ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any such $S$, show that $[X^0]S^{-1}=1$ and $SS^{-1}=S^{-1}S=1$.",
+      "id": "normalized-two-sided-inverse",
+      "lean_fragment": "∀ S : PowerSeries ℚ, constantCoeff S = 1 → S ^ 2 = 1 + 4 * X ^ 2 →\n      constantCoeff S⁻¹ = 1 ∧ S * S⁻¹ = 1 ∧ S⁻¹ * S = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $a(n)=[X^n]((1+X)S^{-1})$.",
+      "id": "defining-coefficients",
+      "lean_fragment": "let A := (1 + X) * S⁻¹\n      let a : ℕ → ℚ := fun n => coeff n A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence is indexed by natural numbers starting at $0$. We read the conjecture for $n\\ge 2$, the range in which all three indices are defined.",
+      "id": "legal-index-range",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Polynomial factors in the recurrence are evaluated in $\\mathbb{Q}$.",
+      "id": "rational-scalar-arithmetic",
+      "lean_fragment": "(n : ℚ) * (5 * n - 9) * a n + 4 * a (n - 1) +\n          4 * (5 * (n : ℚ) - 4) * (n - 2) * a (n - 2) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$n(5n-9)a(n)+4a(n-1)+4(5n-4)(n-2)a(n-2)=0.$$",
+      "id": "three-term-recurrence",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →\n        (n : ℚ) * (5 * n - 9) * a n + 4 * a (n - 1) +\n          4 * (5 * (n : ℚ) - 4) * (n - 2) * a (n - 2) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-736cf0edbb8ec55028c4cab5b89e4b6033bc785b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target makes the chosen formal square-root branch and inverse explicit and states Mathar’s three-term equality over the rationals at every natural index from two onward.",
+      "credit": "The OEIS entry credits Paul Barry on 13 February 2007. R. J. Mathar posed the shorter recurrence on 2 December 2014. Trureturing’s fixed theorem MatharA128057ThreeTermRecurrence.result proves the full frozen target.",
+      "motivation": "OEIS A128057 asks whether the coefficients of its ordinary generating function satisfy Mathar’s shorter three-term recurrence. Since its leading coefficient is nonzero at every legal index, this recurrence determines the later coefficients from the first two.",
+      "statement": "OEIS A128057 has ordinary generating function $(1+X)/\\sqrt{1+4X^2}$. To specify the branch, show that there is a unique $S\\in\\mathbb{Q}[[X]]$ with $[X^0]S=1$ and $S^2=1+4X^2$. For any such $S$, show that $[X^0]S^{-1}=1$ and $SS^{-1}=S^{-1}S=1$. Set $a(n)=[X^n]((1+X)S^{-1})$. Prove Mathar’s three-term recurrence for every natural number $n\\ge 2$.\n\n$$n(5n-9)a(n)+4a(n-1)+4(5n-4)(n-2)a(n-2)=0.$$",
+      "title": "Mathar’s three-term recurrence conjecture for OEIS A128057"
+    },
+    "zh": {
+      "contribution": "冻结目标明确了形式平方根的归一化分支及其双侧逆元，并在从二开始的每个自然数索引处陈述 Mathar 的有理数三项递推等式。",
+      "credit": "OEIS 条目将数列条目归于 Paul Barry，日期为 2007 年 2 月 13 日。R. J. Mathar 于 2014 年 12 月 2 日提出较短递推式。Trureturing 的固定定理 MatharA128057ThreeTermRecurrence.result 证明了完整冻结命题。",
+      "motivation": "OEIS A128057 询问给定普通生成函数的系数是否满足 Mathar 提出的较短三项递推。当前项的系数在每个合法索引处非零，所以递推式可由最初两项确定其后各项。",
+      "statement": "OEIS 数列 A128057 的普通生成函数为 $(1+X)/\\sqrt{1+4X^2}$。为确定平方根的分支，证明存在唯一的 $S\\in\\mathbb{Q}[[X]]$ 满足 $[X^0]S=1$ 和 $S^2=1+4X^2$。对任意满足这两个条件的 $S$，证明 $[X^0]S^{-1}=1$ 且 $SS^{-1}=S^{-1}S=1$。令 $a(n)=[X^n]((1+X)S^{-1})$。证明对每个自然数 $n\\ge 2$，Mathar 的三项递推式成立。\n\n$$n(5n-9)a(n)+4a(n-1)+4(5n-4)(n-2)a(n-2)=0.$$",
+      "title": "Mathar 关于 OEIS 数列 A128057 的三项递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151831-8D63-oeis-a128057-three-term-recurrence",
+  "review_scope": {
+    "boundary_cases": "At n = 2 the indices are 2, 1 and 0, and the third scalar is zero. The guard excludes the indices 0 and 1 from the recurrence.",
+    "correspondence": {
+      "conclusion": "The target asserts unique existence of the normalized root, the normalized two-sided inverse, and the exact three-term relation for every legal index.",
+      "correspondence": "The frozen README and Lean target agree on the branch, inverse, coefficient extraction, index guard, and three rational scalar factors. The last two coefficient arguments are natural lags.",
+      "definitions": "A128057 is the coefficient sequence of (1 + X) times the inverse of the unique constant-one formal square root of 1 + 4 X squared over ℚ.",
+      "hypotheses": "The root has the two defining branch conditions. The natural index bound of two is the interpretation in which both stated lags are legal for this offset-zero sequence.",
+      "reviewer": "site-review-qBCKiq-lseljv2tx-CRcN5_8LGl9zgcFvL4gE_-UtwM",
+      "scope": "One independent conjecture occurs in revision 11. The explicit coefficient formula, four-term recurrence and sequence cross-references are separately stated material.",
+      "source_statement": "The second %F record in OEIS A128057 revision 11 gives Mathar’s three-term equality. The %N and %O records give the ordinary generating function and the offset."
+    },
+    "dependencies": "The target imports Mathlib and uses rational formal power series, coefficient extraction, and arithmetic. The solution cites a separate fixed Trureturing theorem.",
+    "domains": "The series are in ℚ[[X]], the coefficient indices are in ℕ starting at zero, and the scalar values and recurrence equality are in ℚ.",
+    "nonvacuity": "The first conjunct supplies a normalized root, so the inverse and coefficient obligations apply to an actual series. The index guard has infinitely many cases.",
+    "preparer": "site-publication-736cf0edbb8ec55028c4cab5b89e4b6033bc785b",
+    "reviewer": "site-review-qBCKiq-lseljv2tx-CRcN5_8LGl9zgcFvL4gE_-UtwM",
+    "source_sha256": "5bee1e98aa3a677affc9061f42639b09a46ef39bc98397d7a464fe3f90a585ba",
+    "target_digest": "1da13bd881cfe077d891b437a7f5f514cc42f4db24563795475c2f92438cd77f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "Second %F record in OEIS A128057 revision 11, marked “Conjecture” and credited to R. J. Mathar on 2 December 2014. The generating function is in %N and the zero offset is in %O.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry is credited for the OEIS entry in %A (13 February 2007). R. J. Mathar proposed the three-term recurrence on 2 December 2014. Trureturing’s fixed theorem MatharA128057ThreeTermRecurrence.result proves the recurrence for the normalized generating function at every index with both lags defined.",
+    "revision": "736cf0edbb8ec55028c4cab5b89e4b6033bc785b",
+    "sha256": "5bee1e98aa3a677affc9061f42639b09a46ef39bc98397d7a464fe3f90a585ba"
+  },
+  "source_digest": "5bee1e98aa3a677affc9061f42639b09a46ef39bc98397d7a464fe3f90a585ba",
+  "sources": {
+    "README.md": {
+      "sha256": "5bee1e98aa3a677affc9061f42639b09a46ef39bc98397d7a464fe3f90a585ba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n    (∃! S : PowerSeries ℚ, constantCoeff S = 1 ∧ S ^ 2 = 1 + 4 * X ^ 2) ∧\n    ∀ S : PowerSeries ℚ, constantCoeff S = 1 → S ^ 2 = 1 + 4 * X ^ 2 →\n      constantCoeff S⁻¹ = 1 ∧ S * S⁻¹ = 1 ∧ S⁻¹ * S = 1 ∧\n      let A := (1 + X) * S⁻¹\n      let a : ℕ → ℚ := fun n => coeff n A\n      ∀ n : ℕ, 2 ≤ n →\n        (n : ℚ) * (5 * n - 9) * a n + 4 * a (n - 1) +\n          4 * (5 * (n : ℚ) - 4) * (n - 2) * a (n - 2) = 0\n",
+    "state": "preparing",
+    "target_digest": "1da13bd881cfe077d891b437a7f5f514cc42f4db24563795475c2f92438cd77f"
+  },
+  "target_id": "proposition"
+}
